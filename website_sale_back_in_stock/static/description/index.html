@@ -1,81 +1,93 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="utf-8"/>
-    <title>Back in Stock Notifications</title>
+<meta charset="utf-8"/>
+<title>Odoo Back in Stock Notifications</title>
 </head>
 <body>
 
-<section style="max-width: 820px; margin: 0 auto; font-family: Arial, Helvetica, sans-serif; color: #222; line-height: 1.6;">
+<div style="max-width:900px;margin:0 auto;padding:8px 4px 24px;color:#2b2b2b;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;line-height:1.65">
 
-    <h1 style="font-size: 28px; margin-bottom: 8px;">Back in Stock Notifications</h1>
-    <p style="font-size: 17px; color: #555; margin-top: 0;">
-        Turn a sold-out product page into a waitlist, and email each subscriber
-        once, when the variant they asked about is available again.
-    </p>
-<div style="font-size:22px;font-weight:700;margin:36px 0 10px">What it looks like</div>
-<div style="margin:0 0 22px"><img src="screenshot_1.png" class="img img-fluid" alt="Screenshot 1" style="border:1px solid #e7e3e5;border-radius:10px;display:block;width:100%"><div style="font-size:13px;color:#6b6b6b;margin-top:8px">An out-of-stock variant offers the waitlist form instead of a dead add-to-cart button.</div></div>
-<div style="margin:0 0 8px"><img src="screenshot_2.png" class="img img-fluid" alt="Screenshot 2" style="border:1px solid #e7e3e5;border-radius:10px;display:block;width:100%"><div style="font-size:13px;color:#6b6b6b;margin-top:8px">Every subscriber is listed with the variant, the state and when the mail went out.</div></div>
+<div style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#017E84;font-weight:600">Odoo &#183; Website / eCommerce</div>
 
+<h2 style="font-size:34px;line-height:1.2;margin:10px 0 10px;font-weight:700">Odoo Back in Stock Notifications</h2>
 
-    <h2 style="font-size: 20px; margin-top: 32px;">On the product page</h2>
-    <p>
-        When a stock-managed variant cannot be sold because the shelf is empty,
-        the product page offers a single email field instead of leaving the
-        buyer with a dead end. The form is a plain HTML post: it works with
-        JavaScript disabled, it needs no extra route for the browser to call,
-        and the visitor lands back on the product page with a short
-        confirmation.
-    </p>
-    <ul>
-        <li>The form only appears while the variant is out of stock and the shop is not selling it anyway.</li>
-        <li>One row per variant: a subscriber who asked about the large size is not told about the small one.</li>
-        <li>Submitting twice with the same address keeps one entry and sends one confirmation, not two.</li>
-    </ul>
+<h3 style="font-size:18px;color:#555;margin:0 0 18px;font-weight:500;max-width:720px">Turn sold-out variants into a back-in-stock waitlist and email every subscriber once when the exact item is available again.</h3>
 
-    <h2 style="font-size: 20px; margin-top: 32px;">Double opt-in</h2>
-    <p>
-        With the confirmation step on (the default), nothing is sent when the
-        product returns until the visitor has opened the link in the
-        confirmation email. A mistyped address, a shared inbox or a form filled
-        in by a bot therefore cannot be made to receive a restock notice. Turn
-        the step off if you would rather subscribe from the single form submit.
-    </p>
+<p style="font-size:15px;color:#3d3d3d;margin:0 0 14px">An out-of-stock product page is a lost sale unless the shopper can leave an email and come back. This Odoo module replaces the dead out-of-stock button with a back-in-stock waitlist form on every stock-managed variant, confirms the address by email, and sends each subscriber one restock email when that variant is replenished.</p>
 
-    <h2 style="font-size: 20px; margin-top: 32px;">One email per subscription</h2>
-    <p>
-        The scheduled sweep claims each subscription with a conditional update
-        before it builds a message, and only the run whose update matched the
-        row may send. A second run — a cron overlap, a manual send, two
-        workers — finds the row already claimed and sends nothing. If building
-        the message fails, the claim is rolled back with it, so the subscriber
-        stays on the list for the next run instead of being silently dropped.
-    </p>
+<p style="margin:0 0 26px">
+<span style="display:inline-block;font-size:12.5px;padding:5px 12px;border-radius:999px;background:#faf7f8;border:1px solid #e7e3e5;color:#524a4f;margin:0 8px 8px 0;white-space:nowrap">Odoo 20</span>
+<span style="display:inline-block;font-size:12.5px;padding:5px 12px;border-radius:999px;background:#faf7f8;border:1px solid #e7e3e5;color:#524a4f;margin:0 8px 8px 0;white-space:nowrap">Community &amp; Enterprise</span>
+<span style="display:inline-block;font-size:12.5px;padding:5px 12px;border-radius:999px;background:#faf7f8;border:1px solid #e7e3e5;color:#524a4f;margin:0 8px 8px 0;white-space:nowrap">website_sale_stock + mail</span>
+</p>
 
-    <h2 style="font-size: 20px; margin-top: 32px;">Language and links</h2>
-    <ul>
-        <li>The language is stored on the subscription, so the restock email is written in the language the visitor was browsing in, whatever the back office uses.</li>
-        <li>Both links carry an opaque token, not the record id.</li>
-        <li>The unsubscribe link opens a page with a button. Following the link does not cancel anything on its own, so a mail scanner or a link preview cannot drop a customer from the list.</li>
-    </ul>
+<h2 style="font-size:22px;font-weight:700;margin:40px 0 8px">Key Features</h2>
 
-    <h2 style="font-size: 20px; margin-top: 32px;">In the back office</h2>
-    <ul>
-        <li>Sales &gt; Configuration &gt; Back-in-Stock Waitlist lists every entry with its product, language and status.</li>
-        <li>Filters for waiting, subscribed, notified and cancelled, and grouping by product or status.</li>
-        <li>Website &gt; Settings holds the three switches: the waitlist itself, the confirmation step, and the template used for the restock email.</li>
-        <li>Internal users can read the waitlist; only administrators can change or delete entries.</li>
-    </ul>
+<div style="display:flex;flex-wrap:wrap;gap:0 28px;margin-top:6px">
+<div style="flex:1 1 400px;min-width:280px;font-size:14px;padding:8px 0"><span style="color:#017E84;font-weight:700;margin-right:9px">&#10003;</span><strong>Variant-level waitlist:</strong> each subscription is tied to the exact product variant, the website and the email address. Restocking a different size or colour does not notify someone who asked about another variant.</div>
+<div style="flex:1 1 400px;min-width:280px;font-size:14px;padding:8px 0"><span style="color:#017E84;font-weight:700;margin-right:9px">&#10003;</span><strong>On the out-of-stock product page:</strong> the form appears below the cart area when the variant is stock-managed, published, out of stock and not available for backorder. It is a plain HTML form and works without JavaScript.</div>
+<div style="flex:1 1 400px;min-width:280px;font-size:14px;padding:8px 0"><span style="color:#017E84;font-weight:700;margin-right:9px">&#10003;</span><strong>One form, not two:</strong> while the waitlist is enabled it takes over the shop&#8217;s built-in &#8220;notify me&#8221; widget so the same address is not collected twice. Turning the waitlist off restores the built-in widget.</div>
+<div style="flex:1 1 400px;min-width:280px;font-size:14px;padding:8px 0"><span style="color:#017E84;font-weight:700;margin-right:9px">&#10003;</span><strong>Double opt-in by default:</strong> the visitor receives a confirmation email with a one-time link; only after clicking it does the subscription become eligible for the restock alert. The confirmation step can be switched off in the website settings.</div>
+<div style="flex:1 1 400px;min-width:280px;font-size:14px;padding:8px 0"><span style="color:#017E84;font-weight:700;margin-right:9px">&#10003;</span><strong>One entry per address:</strong> email addresses are normalized and stored lower case, and the database enforces one subscription per variant, email and website. Submitting the form twice keeps one entry and sends one confirmation mail.</div>
+<div style="flex:1 1 400px;min-width:280px;font-size:14px;padding:8px 0"><span style="color:#017E84;font-weight:700;margin-right:9px">&#10003;</span><strong>Exactly one restock email:</strong> a scheduled sweep runs every 15 minutes, checks confirmed subscriptions on websites with the waitlist enabled, and claims each row before sending. Overlapping runs or workers cannot send a second mail, and the entry is marked as notified with a timestamp.</div>
+<div style="flex:1 1 400px;min-width:280px;font-size:14px;padding:8px 0"><span style="color:#017E84;font-weight:700;margin-right:9px">&#10003;</span><strong>Subscriber language:</strong> the language the visitor was browsing in is stored on the subscription, so both the confirmation and the restock email are written in that language whatever the back-office user&#8217;s language is. The restock template is selectable.</div>
+<div style="flex:1 1 400px;min-width:280px;font-size:14px;padding:8px 0"><span style="color:#017E84;font-weight:700;margin-right:9px">&#10003;</span><strong>Safe unsubscribe links:</strong> every message carries a token-based unsubscribe link that opens a confirmation page with a button; following the link alone cancels nothing, so a mail scanner or link preview cannot remove a subscriber.</div>
+<div style="flex:1 1 400px;min-width:280px;font-size:14px;padding:8px 0"><span style="color:#017E84;font-weight:700;margin-right:9px">&#10003;</span><strong>Back-office follow-up:</strong> <em>Sales &#8250; Configuration &#8250; Back-in-Stock Waitlist</em> lists every entry with product, variant, email, language, state and sent time, with filters for awaiting confirmation, subscribed, notified and cancelled and grouping by product or status.</div>
+</div>
 
-    <h2 style="font-size: 20px; margin-top: 32px;">What it does not do</h2>
-    <ul>
-        <li>It does not reserve stock, quote a date or take a pre-order. It tells a visitor that the product is back.</li>
-        <li>It does not notify about a product that is not stock-managed: a service or a consumable never has an on-hand figure to come back from.</li>
-        <li>While the waitlist is enabled it hides the shop's own “notify me” widget, which would otherwise ask for the same address a second time. Turning the waitlist off brings the built-in widget back.</li>
-        <li>Restock emails go out on the scheduled sweep, every fifteen minutes, rather than from the receipt validation: a delivery that is still being corrected cannot mail a customer about stock that never arrived.</li>
-    </ul>
+<h2 style="font-size:22px;font-weight:700;margin:40px 0 8px">How It Works</h2>
+<ol style="font-size:14.5px;color:#3d3d3d;padding-left:22px;margin:8px 0">
+<li style="margin:0 0 8px"><strong>The shopper subscribes:</strong> on an out-of-stock variant, the visitor enters an email address and submits the waitlist form; the page returns with a short confirmation message.</li>
+<li style="margin:0 0 8px"><strong>Confirm the address:</strong> with double opt-in on, the visitor receives a confirmation email and clicks the link. With the option off, the address is subscribed as soon as the form is submitted.</li>
+<li style="margin:0 0 8px"><strong>Stock comes back:</strong> the scheduled sweep runs every 15 minutes and checks confirmed entries whose variant now has positive on-hand quantity. It claims each row, sends the restock email once and marks the entry as notified.</li>
+<li style="margin:0 0 8px"><strong>The shopper returns or unsubscribes:</strong> the restock email links back to the product; the unsubscribe link opens a page asking for a confirmation click before the subscription is cancelled.</li>
+<li style="margin:0 0 8px"><strong>Staff manage the list:</strong> view, filter and group subscriptions in <em>Sales &#8250; Configuration &#8250; Back-in-Stock Waitlist</em>; configure the waitlist, the confirmation step and the restock template in the website settings.</li>
+</ol>
 
-</section>
+<h2 style="font-size:22px;font-weight:700;margin:40px 0 8px">Screenshots</h2>
+
+<div style="margin:0 0 24px"><img src="screenshot_1.png" class="img img-fluid" alt="Back-in-stock waitlist form on an out-of-stock product variant" style="border:1px solid #e7e3e5;border-radius:10px;display:block;width:100%"/><div style="font-size:13px;color:#6b6b6b;margin-top:8px">An out-of-stock variant offers the waitlist form instead of a dead add-to-cart button.</div></div>
+<div style="margin:0 0 24px"><img src="screenshot_2.png" class="img img-fluid" alt="Back-in-stock waitlist entries in the back office" style="border:1px solid #e7e3e5;border-radius:10px;display:block;width:100%"/><div style="font-size:13px;color:#6b6b6b;margin-top:8px">Every subscriber is listed with the variant, the state and when the mail went out.</div></div>
+
+<h2 style="font-size:22px;font-weight:700;margin:40px 0 8px">Frequently Asked Questions</h2>
+
+<h3 style="font-size:16px;font-weight:600;margin:18px 0 4px">How do I add a back-in-stock notification to my Odoo product pages?</h3>
+<p style="font-size:14px;color:#3d3d3d;margin:0 0 8px">Install the module and keep the &#8220;Back-in-Stock Waitlist&#8221; switch enabled in the website settings (it is on by default). Every stock-managed variant that is out of stock and not available for backorder offers the waitlist form instead of a dead end.</p>
+
+<h3 style="font-size:16px;font-weight:600;margin:18px 0 4px">Does it work per variant or per product?</h3>
+<p style="font-size:14px;color:#3d3d3d;margin:0 0 8px">Per variant. A subscription for the large size is stored against that exact variant, so restocking the small size does not notify the person waiting for large. Each subscription is also stored per website and per email address.</p>
+
+<h3 style="font-size:16px;font-weight:600;margin:18px 0 4px">What happens if a visitor submits the same email address twice?</h3>
+<p style="font-size:14px;color:#3d3d3d;margin:0 0 8px">The existing entry is reused: no second row is created, no second confirmation email is sent, and the subscriber still receives exactly one restock email. A cancelled or already-notified entry can be subscribed again and gets a fresh token.</p>
+
+<h3 style="font-size:16px;font-weight:600;margin:18px 0 4px">Can I turn off the confirmation email?</h3>
+<p style="font-size:14px;color:#3d3d3d;margin:0 0 8px">Yes. Switch off &#8220;Confirm by Email&#8221; in the website settings and a form submission subscribes the address immediately. With the option on, a typo or a bot cannot make the shop email a stranger when stock returns.</p>
+
+<h3 style="font-size:16px;font-weight:600;margin:18px 0 4px">How often are restock emails sent?</h3>
+<p style="font-size:14px;color:#3d3d3d;margin:0 0 8px">A scheduled action sweeps confirmed subscriptions every 15 minutes in batches of up to 500 entries. It sends only when the variant is active, stock-managed and has positive on-hand quantity; if sending fails, the entry stays subscribed and is retried on a later run.</p>
+
+<h3 style="font-size:16px;font-weight:600;margin:18px 0 4px">Does the module reserve stock or take pre-orders?</h3>
+<p style="font-size:14px;color:#3d3d3d;margin:0 0 8px">No. It only records interest and tells the shopper when the item is back in stock. Services and consumables, which are not stock-managed, do not show the form.</p>
+
+<h2 style="font-size:22px;font-weight:700;margin:40px 0 8px">Technical Details</h2>
+<table style="width:100%;border-collapse:collapse;font-size:14px">
+<tbody>
+<tr><td style="padding:10px 12px;border-bottom:1px solid #e7e3e5;background:#faf7f8;font-weight:600;color:#524a4f;width:34%">Depends on</td><td style="padding:10px 12px;border-bottom:1px solid #e7e3e5">website_sale_stock, mail</td></tr>
+<tr><td style="padding:10px 12px;border-bottom:1px solid #e7e3e5;background:#faf7f8;font-weight:600;color:#524a4f">License</td><td style="padding:10px 12px;border-bottom:1px solid #e7e3e5">OPL-1</td></tr>
+<tr><td style="padding:10px 12px;border-bottom:1px solid #e7e3e5;background:#faf7f8;font-weight:600;color:#524a4f">Configure</td><td style="padding:10px 12px;border-bottom:1px solid #e7e3e5">Website &#8250; Configuration &#8250; Settings &#8250; Back-in-Stock Waitlist</td></tr>
+<tr><td style="padding:10px 12px;border-bottom:1px solid #e7e3e5;background:#faf7f8;font-weight:600;color:#524a4f">Waitlist entries</td><td style="padding:10px 12px;border-bottom:1px solid #e7e3e5">Sales &#8250; Configuration &#8250; Back-in-Stock Waitlist</td></tr>
+</tbody>
+</table>
+
+<h2 style="font-size:22px;font-weight:700;margin:40px 0 8px">Supported Editions</h2>
+<p style="font-size:14.5px;color:#3d3d3d;margin:0 0 8px">Community &amp; Enterprise &nbsp;|&nbsp; Odoo 20</p>
+
+<h2 style="font-size:22px;font-weight:700;margin:40px 0 8px">Support</h2>
+<p style="font-size:14px;color:#3d3d3d;margin:0">Questions about setup or a feature? Contact us through the Support button on this page.</p>
+
+<div style="border-top:1px solid #e7e3e5;margin-top:36px;padding-top:14px;font-size:12.5px;color:#8a8189">website_sale_back_in_stock &#183; ModForge</div>
+</div>
 
 </body>
 </html>

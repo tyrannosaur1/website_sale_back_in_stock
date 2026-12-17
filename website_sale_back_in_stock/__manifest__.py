@@ -1,9 +1,8 @@
 # -*- coding: utf-8 -*-
 {
-    "name": "Back in Stock Notifications",
+    "name": "Odoo Back in Stock Notifications | Out of Stock Waitlist & Restock Alerts",
     "version": "20.0.1.0.0",
-    "summary": "Variant-level back-in-stock waitlist with double opt-in, one email per "
-               "subscriber and an unsubscribe link",
+    "summary": "Turn sold-out Odoo product variants into a back-in-stock waitlist and email each subscriber once when the exact item is restocked.",
     "author": "ModForge",
     "license": "OPL-1",
     "category": "Website/Website",
